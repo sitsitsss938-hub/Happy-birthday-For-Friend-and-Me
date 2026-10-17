@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">  
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glowing Tree</title>
+<style>
+  :root { --bg:#000; --fg:#e8e8e8; box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+  html,body { height:100%; margin:0; background:var(--bg); overflow:hidden; }
+  canvas { display:block; width:100%; height:100%; touch-action:none; }
+  #msg { position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); color:#f66; font:13px/1.4 system-ui,sans-serif; }
+
+  #lock { position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.6)),url(data:image/jpeg;base64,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) center/cover no-repeat #000; transition:opacity .7s ease; padding:env(safe-area-inset-top,0px) 20px env(safe-area-inset-bottom,0px); }
+  #lock.open { opacity:0; pointer-events:none; }
+  #box { background:rgba(0,0,0,.45); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:28px 22px; border-radius:16px; }
+  #box { width:min(320px,100%); text-align:center; font-family:system-ui,-apple-system,"Noto Sans Lao","Phetsarath OT",sans-serif; color:var(--fg); }
+  #box h1 { font-size:20px; font-weight:500; margin:0 0 28px; }
+  #pw { width:100%; box-sizing:border-box; background:transparent; border:0; border-bottom:2px solid #555; color:#fff; font:inherit; font-size:22px; letter-spacing:.2em; text-align:center; padding:10px 4px; outline:none; border-radius:0; }
+  #pw:focus { border-bottom-color:#ff4fa3; }
+  #go { margin-top:26px; width:100%; padding:14px; border:0; border-radius:10px; background:#ff4fa3; color:#fff; font:inherit; font-size:17px; font-weight:600; cursor:pointer; }
+  #go:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  #err { min-height:22px; margin-top:14px; color:#ff6a5a; font-size:14px; }
+  .shake { animation:shake .35s; }
+  @keyframes shake { 20%{transform:translateX(-10px)} 40%{transform:translateX(10px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)} }
+  @media (prefers-reduced-motion: reduce) { .shake { animation:none; } #lock { transition:none; } }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="msg"></div>
+<div id="lock"><div id="box">
+  <h1>ໃສ່ລະຫັດເພື່ອເຂົ້າ</h1>
+  <input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ລະຫັດ" autofocus>
+  <button id="go" type="button">ເຂົ້າສູ່ລະບົບ</button>
+  <div id="err" role="alert"></div>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const msg = document.getElementById('msg');
+window.addEventListener('error', e => { msg.textContent = 'Error: ' + e.message; });
+
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0x000000, 1);
+renderer.debug.onShaderError = (gl, prog, vs, fs) => { msg.textContent = 'Shader error: ' + (gl.getShaderInfoLog(vs) || gl.getShaderInfoLog(fs) || gl.getProgramInfoLog(prog)); };
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+// ---------- build a solid branching tree mesh ----------
+let seed = 5; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const pos = [], nor = [], hh = [], idx = [];
+const SIDES = 5;
+
+function addBranch(a, b, r0, r1) {
+  const d = b.clone().sub(a).normalize();
+  const up = Math.abs(d.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0);
+  const u = new THREE.Vector3().crossVectors(d, up).normalize();
+  const v = new THREE.Vector3().crossVectors(d, u).normalize();
+  const base = pos.length / 3;
+  for (let i = 0; i < SIDES; i++) {
+    const ang = i / SIDES * Math.PI * 2;
+    const o = u.clone().multiplyScalar(Math.cos(ang)).addScaledVector(v, Math.sin(ang));
+    const pa = a.clone().addScaledVector(o, r0), pb = b.clone().addScaledVector(o, r1);
+    pos.push(pa.x, pa.y, pa.z, pb.x, pb.y, pb.z);
+    nor.push(o.x, o.y, o.z, o.x, o.y, o.z);
+    hh.push(pa.y, pb.y);
+  }
+  for (let i = 0; i < SIDES; i++) {
+    const j = (i + 1) % SIDES;
+    const a0 = base + i * 2, b0 = a0 + 1, a1 = base + j * 2, b1 = a1 + 1;
+    idx.push(a0, b0, a1, a1, b0, b1);
+  }
+}
+
+const MAXD = 9;
+function grow(p, dir, len, r, depth) {
+  const jit = () => new THREE.Vector3(R() - .5, R() - .5, R() - .5).multiplyScalar(0.25);
+  const mid = p.clone().addScaledVector(dir, len * 0.5).add(jit().multiplyScalar(len * 0.4));
+  const d2 = dir.clone().add(jit()).normalize();
+  const end = mid.clone().addScaledVector(d2, len * 0.5);
+  const rEnd = Math.max(r * 0.72, 0.006);
+  addBranch(p, mid, r, r * 0.88);
+  addBranch(mid, end, r * 0.88, rEnd);
+  if (depth <= 0) {
+    for (let i = 0; i < 2; i++) {                      // small loose twig fragments at the crown
+      const s = end.clone().add(new THREE.Vector3(R() - .5, R() - .5, R() - .5).multiplyScalar(0.25));
+      const e = s.clone().add(new THREE.Vector3(R() - .5, R() - .2, R() - .5).normalize().multiplyScalar(0.12));
+      addBranch(s, e, 0.007, 0.004);
+    }
+    return;
+  }
+  let dirs = [];
+  if (depth === MAXD) {                                // the trunk forks into a "Y"
+    dirs = [new THREE.Vector3(-0.75, 1, 0.15), new THREE.Vector3(0.75, 1, -0.1), new THREE.Vector3(0.05, 1, 0.6)];
+  } else {
+    const k = (R() > 0.55) ? 3 : 2;
+    for (let i = 0; i < k; i++) {
+      const d = d2.clone();
+      d.x += (R() - .5) * 1.5; d.z += (R() - .5) * 1.5; d.y += R() * 0.3 - 0.05;
+      dirs.push(d);
+    }
+  }
+  dirs.forEach(d => grow(end, d.normalize(), len * (0.76 + R() * 0.08), rEnd, depth - 1));
+}
+grow(new THREE.Vector3(0, -2.6, 0), new THREE.Vector3(0, 1, 0), 1.2, 0.18, MAXD);
+
+let minY = 1e9, maxY = -1e9;
+hh.forEach(h => { if (h < minY) minY = h; if (h > maxY) maxY = h; });
+
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+geo.setAttribute('aH', new THREE.Float32BufferAttribute(hh, 1));
+geo.setIndex(idx);
+
+const U = {
+  uTime:{value:0}, uMin:{value:minY}, uMax:{value:maxY}, uBright:{value:1}, uReveal:{value:0},
+  uTop:{value:new THREE.Color()}, uBot:{value:new THREE.Color()}
+};
+const mat = new THREE.ShaderMaterial({
+  uniforms: U, side: THREE.DoubleSide,
+  vertexShader: `
+    uniform float uMin, uMax;
+    attribute float aH;
+    varying float vH;
+    varying vec3 vN;
+    void main(){
+      vH = clamp((aH - uMin) / (uMax - uMin), 0.0, 1.0);
+      vN = normalize(normalMatrix * normal);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }`,
+  fragmentShader: `
+    uniform float uTime, uBright, uReveal;
+    uniform vec3 uTop, uBot;
+    varying float vH;
+    varying vec3 vN;
+    void main(){
+      if (vH > uReveal) discard;                      // tree grows up from the root
+      vec3 base = mix(uBot, uTop, smoothstep(0.0, 0.7, vH));
+      float d = (vH - fract(uTime * 0.25)) * 7.0;
+      float band = exp(-d * d);                       // light flowing up the tree
+      float shade = 0.82 + 0.18 * abs(vN.z);
+      vec3 col = base * shade + band * 0.35 * uTop;
+      gl_FragColor = vec4(col * uBright, 1.0);
+    }`
+});
+const tree = new THREE.Mesh(geo, mat);
+tree.position.y = -(minY + maxY) / 2;
+const holder = new THREE.Group(); holder.add(tree); scene.add(holder);
+
+// colour sets + camera, like the clip: yellow, blue (zoomed in), yellow, purple, red
+const SETS = [
+  { bot:'#e0701a', top:'#ffee00', z:10,  y:0.0 },
+  { bot:'#1a1470', top:'#6a5cff', z:4.2, y:1.2 },
+  { bot:'#e0701a', top:'#ffc21a', z:10,  y:0.0 },
+  { bot:'#3a0a6a', top:'#b030ff', z:10,  y:0.0 },
+  { bot:'#6a0800', top:'#ff1a00', z:10,  y:0.0 }
+];
+const sm = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+
+let drag = false, lx = 0, ry = 0;
+canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => { if (drag) { ry += (e.clientX - lx) * 0.008; lx = e.clientX; } });
+canvas.addEventListener('pointerup', () => drag = false);
+
+let zoomK = 1;
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  zoomK = Math.max(1, 0.75 / camera.aspect);        // pull back on tall phone screens
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize); resize();
+
+const clock = new THREE.Clock(false);   // starts when unlocked
+(function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+  U.uTime.value = t;
+
+  const phase = t / 3, k = Math.floor(phase), f = phase - k, s = SETS[k % SETS.length];
+  U.uBot.value.set(s.bot); U.uTop.value.set(s.top);
+  const x = Math.min(1, f / 0.8);
+  U.uReveal.value = 1 - Math.pow(1 - x, 2.2);                     // grows from the root to the crown
+  U.uBright.value = sm(0.0, 0.08, f) * (1 - sm(0.88, 1.0, f));   // quick fade out before the next colour
+  camera.position.set(0, s.y, s.z * (s.z < 6 ? 1 : zoomK));
+  camera.lookAt(0, s.y * 0.5, 0);
+
+  holder.rotation.y = t * 0.2 + ry;                // same motion as the code in the clip
+  holder.rotation.x = Math.sin(t) / 3 * 0.6;
+  holder.rotation.z = Math.cos(t + 0.5) / -3 * 0.6;
+  renderer.render(scene, camera);
+})();
+
+// ---------- lock screen ----------
+const HASH = 'f69ab0c9bf43010000111f9c57568a8f1f8e96462b0544ad3c2d2948dcdb7f98';   // SHA-256 of the passcode (case-sensitive)
+const lockEl = document.getElementById('lock'), box = document.getElementById('box'),
+      pw = document.getElementById('pw'), err = document.getElementById('err');
+async function sha(str) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(b)).map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function tryUnlock() {
+  let ok = false;
+  try { ok = (await sha(pw.value)) === HASH; } catch (e) { err.textContent = 'Error: ' + e.message; return; }
+  if (ok) {
+    err.textContent = '';
+    lockEl.classList.add('open'); clock.start();
+    setTimeout(() => lockEl.remove(), 800);
+  } else {
+    err.textContent = 'ລະຫັດບໍ່ຖືກຕ້ອງ';
+    box.classList.remove('shake'); void box.offsetWidth; box.classList.add('shake');
+    pw.select();
+  }
+}
+document.getElementById('go').addEventListener('click', tryUnlock);
+pw.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+setTimeout(() => pw.focus(), 100);
+</script>
+</body>
+</html
